@@ -30,8 +30,8 @@ Class Balancing
 Multi-class Classification
 📊 Dataset Used
 
-🔗 Dataset Link:
-IQ-OTHNCCD Lung Cancer Dataset
+🔗 Dataset Link
+[IQ-OTHNCCD Lung Cancer Dataset](https://www.kaggle.com/datasets/hamdallak/the-iqothnccd-lung-cancer-dataset)
 
 🧠 Why This Dataset?
 
