@@ -8,7 +8,7 @@ import Navbar from "../components/Navbar";
  * Gemini API Utility with Exponential Backoff
  */
 const callGemini = async (userQuery, systemPrompt = "") => {
-  const apiKey = "AIzaSyD-YwKHB4T6dSJktMes-gll--ao61O_jtA"; // Empty string as per instructions
+  const apiKey = process.env.REACT_APP_GEMINI_API_KEY || "";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
 
   const payload = {
@@ -42,7 +42,7 @@ const callGemini = async (userQuery, systemPrompt = "") => {
  * Gemini TTS Utility
  */
 const callGeminiTTS = async (text) => {
-  const apiKey = "AIzaSyD-YwKHB4T6dSJktMes-gll--ao61O_jtA";
+  const apiKey = process.env.REACT_APP_GEMINI_API_KEY || "";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
 
   const payload = {
