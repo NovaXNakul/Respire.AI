@@ -39,14 +39,41 @@ function Navbar({ initialScrolled = false }) {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="bg-[#01040f] p-6 md:hidden"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="fixed top-[76px] left-0 right-0 bottom-0 bg-[#01040f]/95 backdrop-blur-2xl md:hidden z-40 border-t border-white/5 flex flex-col pt-12 pb-8 px-6 overflow-y-auto"
           >
-            <Link to="/">Home</Link><br />
-            <Link to="/dashboard">Dashboard</Link><br />
-            <Link to="/detector">Detector</Link>
+            <div className="flex flex-col gap-6 text-center">
+              <Link 
+                to="/" 
+                onClick={() => setIsMenuOpen(false)}
+                className="text-2xl font-black uppercase tracking-widest text-white hover:text-[#00e5ff] py-4 border-b border-white/5 transition-colors"
+              >
+                Home
+              </Link>
+              <Link 
+                to="/dashboard" 
+                onClick={() => setIsMenuOpen(false)}
+                className="text-2xl font-black uppercase tracking-widest text-white hover:text-[#00e5ff] py-4 border-b border-white/5 transition-colors"
+              >
+                Dashboard
+              </Link>
+              <Link 
+                to="/detector" 
+                onClick={() => setIsMenuOpen(false)}
+                className="text-2xl font-black uppercase tracking-widest text-[#00e5ff] py-4 border-b border-white/5 transition-colors"
+              >
+                Detector
+              </Link>
+            </div>
+            
+            <div className="mt-auto pt-8 text-center">
+              <p className="text-[10px] font-black uppercase tracking-widest text-gray-600">
+                Respire.AI Clinical Systems
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

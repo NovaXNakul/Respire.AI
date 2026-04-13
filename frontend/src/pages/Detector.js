@@ -98,7 +98,7 @@ function Detector() {
             </span>
           </div>
 
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-black italic tracking-tighter uppercase leading-tight mb-4">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black italic tracking-tighter uppercase leading-tight mb-4">
             CT{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00e5ff] to-[#0088ff] pr-4">
               DETECTOR
@@ -112,9 +112,9 @@ function Detector() {
 
         {/* 🔥 UPLOAD CARD */}
         <div className="flex justify-center mb-16">
-          <div className="bg-white/5 border border-white/10 rounded-3xl p-10 max-w-5xl w-full">
-            <div className="flex flex-col lg:flex-row items-center gap-8">
-              <div className="lg:w-1/2 w-full bg-[#ffffff05] border border-white/10 rounded-3xl p-8 flex flex-col items-center gap-6">
+          <div className="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-10 max-w-5xl w-full">
+            <div className="flex flex-col-reverse lg:flex-row items-center gap-8">
+              <div className="lg:w-1/2 w-full bg-[#ffffff05] border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-6">
                 <h3 className="font-black uppercase text-center text-xl">Upload Scan</h3>
 
                 <input
@@ -144,7 +144,7 @@ function Detector() {
                 <button
                   onClick={handlePredict}
                   disabled={!file || loading}
-                  className="px-8 py-3 bg-[#00e5ff] text-black font-bold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-[#00e5ff]/50 transition-all"
+                  className="px-8 py-4 sm:py-3 w-full sm:w-auto min-h-[48px] bg-[#00e5ff] text-black font-bold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all"
                 >
                   {loading ? <Loader2 className="animate-spin inline" /> : "Run Analysis"}
                 </button>
@@ -169,19 +169,21 @@ function Detector() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
 
               {/* RESULT CARD */}
-              <div className="bg-white/5 p-10 rounded-3xl mb-10">
-                <h2 className="text-4xl font-black uppercase">
+              <div className="bg-white/5 p-6 sm:p-10 rounded-3xl mb-10 text-center sm:text-left">
+                <h2 className="text-3xl sm:text-4xl font-black uppercase">
                   {result.class?.toUpperCase()}
                 </h2>
-                <p className="text-[ffffff] font-bold drop-shadow-[0_0_10px_rgba(0,255,213,0.9)]">
-                  &nbsp;&nbsp;{(result.confidence * 100).toFixed(2)}%
+                <p className="text-[ffffff] text-xl sm:text-base font-bold drop-shadow-[0_0_10px_rgba(0,255,213,0.9)] mt-2 sm:mt-0">
+                  <span className="hidden sm:inline">&nbsp;&nbsp;</span>{(result.confidence * 100).toFixed(2)}%
                 </p>
               </div>
 
               {/* CHART */}
-              <div className="bg-white/5 p-10 rounded-3xl mb-10">
-                <h3 className="text-xl font-black mb-6 uppercase tracking-wide">Probability Distribution</h3>
-                <ResponsiveContainer width="100%" height={350}>
+              <div className="bg-white/5 p-6 sm:p-10 rounded-3xl mb-10 overflow-hidden">
+                <h3 className="text-xl font-black mb-6 uppercase tracking-wide text-center sm:text-left">Probability Distribution</h3>
+                <div className="w-full overflow-x-auto custom-scrollbar">
+                  <div className="min-w-[500px]">
+                    <ResponsiveContainer width="100%" height={350}>
                   <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 30, left: 120, bottom: 0 }}>
                     <CartesianGrid stroke="rgba(255,255,255,0.1)" />
                     <XAxis type="number" stroke="#aaa" />
@@ -210,6 +212,8 @@ function Detector() {
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
+                </div>
+                </div>
               </div>
 
               {/* FUTURISTIC RISK GAUGE */}
@@ -336,9 +340,9 @@ function Detector() {
               </div>
 
               {/* RISK */}
-              <div className="bg-white/5 p-10 rounded-3xl">
+              <div className="bg-white/5 p-6 sm:p-10 rounded-3xl text-center">
                 <h2
-                  className={`text-3xl font-black ${cancerProb > 0.5 ? "text-red-500" : "text-green-400"
+                  className={`text-2xl sm:text-3xl font-black ${cancerProb > 0.5 ? "text-red-500" : "text-green-400"
                     }`}
                 >
                   {cancerProb > 0.5 ? "⚠ HIGH RISK" : "✅ LOW RISK"}

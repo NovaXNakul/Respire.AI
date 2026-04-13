@@ -79,12 +79,12 @@ function Dashboard() {
             <motion.div
               key={i}
               whileHover={{ y: -5 }}
-              className="bg-[#ffffff05] border border-white/10 rounded-3xl p-8 backdrop-blur-sm"
+              className="bg-[#ffffff05] border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-sm"
             >
               <p className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">
                 {stat.label}
               </p>
-              <p className="text-4xl font-black italic tracking-tighter">
+              <p className="text-3xl md:text-4xl font-black italic tracking-tighter">
                 {stat.value}
               </p>
             </motion.div>
@@ -109,9 +109,9 @@ function Dashboard() {
               />
 
               {/* CONTENT */}
-              <div className="p-10">
-                <div className="flex items-center gap-5 mb-5">
-                  <div className="p-4 bg-white/5 rounded-2xl">
+              <div className="p-6 sm:p-10">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 mb-5">
+                  <div className="p-4 bg-white/5 rounded-2xl shrink-0">
                     {block.icon}
                   </div>
 

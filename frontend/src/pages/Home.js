@@ -188,20 +188,20 @@ const HomeContent = () => {
               </span>
               AI Diagnosis Engine v4.2
             </div>
-            <h1 className="text-6xl md:text-8xl font-black leading-[0.95] tracking-tighter mb-8 italic">
+            <h1 className="text-4xl md:text-6xl lg:text-8xl font-black leading-[0.95] tracking-tighter mb-8 italic">
               AI CLINICAL <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00e5ff] to-[#0088ff]">INTELLIGENCE.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00e5ff] to-[#0088ff] pr-4">INTELLIGENCE.</span>
             </h1>
-            <p className="text-gray-400 text-lg md:text-xl max-w-lg mb-12 leading-relaxed font-medium">
+            <p className="text-gray-400 text-base md:text-xl max-w-lg mb-12 leading-relaxed font-medium">
               Go beyond simple detection. Use ✨ Gemini-powered intelligence to decode scan findings and streamline patient communication.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Link to="/detector" className="px-10 py-5 bg-[#00e5ff] text-black rounded-full font-black uppercase tracking-widest text-sm flex items-center gap-3 hover:shadow-[0_0_40px_rgba(0,229,255,0.4)] transition-all">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+              <Link to="/detector" className="w-full sm:w-auto justify-center px-8 py-5 bg-[#00e5ff] text-black rounded-full font-black uppercase tracking-widest text-sm flex items-center gap-3 hover:shadow-[0_0_40px_rgba(0,229,255,0.4)] transition-all">
                 Launch System
               </Link>
               <button
                 onClick={() => setIsChatOpen(true)}
-                className="px-10 py-5 bg-white/5 border border-white/10 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white/10 transition-all flex items-center gap-2"
+                className="w-full sm:w-auto justify-center px-8 py-5 bg-white/5 border border-white/10 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white/10 transition-all flex items-center gap-2"
               >
                 <Sparkles className="w-4 h-4 text-[#00e5ff]" /> ✨ Ask Medical AI
               </button>
@@ -233,13 +233,13 @@ const HomeContent = () => {
       <section className="py-24 px-6 relative">
         <div className="max-w-4xl mx-auto">
           <div className="bg-[#ffffff03] border border-white/5 rounded-[48px] p-8 md:p-12 backdrop-blur-2xl">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 bg-[#00e5ff10] rounded-2xl flex items-center justify-center">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-3 mb-8">
+              <div className="w-12 h-12 shrink-0 bg-[#00e5ff10] rounded-2xl flex items-center justify-center">
                 <FileText className="text-[#00e5ff] w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-2xl font-black uppercase tracking-tight">✨ Smart Report Decoder</h3>
-                <p className="text-gray-500 text-xs font-bold uppercase tracking-widest">Powered by Gemini AI</p>
+                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight">✨ Smart Report Decoder</h3>
+                <p className="text-gray-500 text-[10px] sm:text-xs font-bold uppercase tracking-widest">Powered by Gemini AI</p>
               </div>
             </div>
 
@@ -297,7 +297,7 @@ const HomeContent = () => {
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className="fixed bottom-6 right-6 w-[400px] h-[550px] bg-[#01040f] border border-[#00e5ff30] rounded-[32px] shadow-2xl z-[100] flex flex-col overflow-hidden"
+            className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 w-full sm:w-[400px] h-[85vh] sm:h-[550px] bg-[#01040f] border-t sm:border border-[#00e5ff30] sm:rounded-[32px] rounded-t-[32px] shadow-2xl z-[100] flex flex-col overflow-hidden"
           >
             {/* Chat Header */}
             <div className="p-6 border-b border-white/10 flex items-center justify-between bg-[#00e5ff05]">
